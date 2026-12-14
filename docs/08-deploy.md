@@ -7,7 +7,7 @@ Outpost is one Node process plus a SQLite file. A small VM (2 vCPU, 4 GB; more i
 On a Linux VM with Docker:
 
 ```bash
-git clone <repo> outpost && cd outpost
+git clone https://github.com/VedSoni-dev/open-proactive-agent.git outpost && cd outpost
 cp .env.example .env            # set PUBLIC_URL, inference, sign-in; DEV_AUTH off
 docker compose build
 docker compose up -d

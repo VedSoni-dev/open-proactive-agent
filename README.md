@@ -32,7 +32,7 @@ The phone never runs the model and never holds org credentials. The agent runs s
 Requires Node 22.18+ (Node 24 recommended). No build step: the server runs TypeScript directly.
 
 ```bash
-git clone <this repo> outpost && cd outpost
+git clone https://github.com/VedSoni-dev/open-proactive-agent.git outpost && cd outpost
 npm install
 cp .env.example .env          # defaults: dev sign-in, Ollama on localhost
 ```
