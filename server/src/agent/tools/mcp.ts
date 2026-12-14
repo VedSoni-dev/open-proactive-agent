@@ -25,7 +25,7 @@ function approvalFor(cfg: McpServerConfig, name: string, readOnly: boolean): boo
 }
 
 async function connect(name: string, cfg: McpServerConfig): Promise<Client> {
-  const client = new Client({ name: 'outpost', version: '0.1.0' });
+  const client = new Client({ name: 'open-proactive-agent', version: '0.1.0' });
   if (cfg.url) {
     await client.connect(new StreamableHTTPClientTransport(new URL(cfg.url), { requestInit: { headers: cfg.headers ?? {} } }));
   } else if (cfg.command) {

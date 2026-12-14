@@ -1,4 +1,4 @@
-import type { Approval, Message, Run } from '@outpost/protocol';
+import type { Approval, Message, Run } from '@open-proactive-agent/protocol';
 import { Stack, useLocalSearchParams } from 'expo-router';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { FlatList, KeyboardAvoidingView, Platform, Pressable, View } from 'react-native';

@@ -1,22 +1,22 @@
 # 8. Deploy
 
-Outpost is one Node process plus a SQLite file. A small VM (2 vCPU, 4 GB; more if you enable cloud computers: roughly +1–2 GB per *concurrently active* person) runs a department comfortably. Inference is the expensive part, and that lives on your gateway.
+Open Proactive Agent is one Node process plus a SQLite file. A small VM (2 vCPU, 4 GB; more if you enable cloud computers: roughly +1–2 GB per *concurrently active* person) runs a department comfortably. Inference is the expensive part, and that lives on your gateway.
 
 ## Docker Compose (recommended)
 
 On a Linux VM with Docker:
 
 ```bash
-git clone https://github.com/VedSoni-dev/open-proactive-agent.git outpost && cd outpost
+git clone https://github.com/VedSoni-dev/open-proactive-agent.git && cd open-proactive-agent
 cp .env.example .env            # set PUBLIC_URL, inference, sign-in; DEV_AUTH off
 docker compose build
 docker compose up -d
-docker compose logs -f outpost
+docker compose logs -f agent
 ```
 
-The image contains the server and the web app. Data is in the `outpost-data` volume. Add `--profile local-ai` for Ollama or `--profile search` for SearXNG.
+The image contains the server and the web app. Data is in the `opa-data` volume. Add `--profile local-ai` for Ollama or `--profile search` for SearXNG.
 
-For the cloud computer, also build its image on the same host: `docker build -t outpost-computer:latest deploy/computer`, set `COMPUTER_DRIVER=docker`, and keep the Docker socket mount in `docker-compose.yml` (read [guide 6](06-cloud-computer.md) first).
+For the cloud computer, also build its image on the same host: `docker build -t opa-computer:latest deploy/computer`, set `COMPUTER_DRIVER=docker`, and keep the Docker socket mount in `docker-compose.yml` (read [guide 6](06-cloud-computer.md) first).
 
 For MCP, mount your file: uncomment `./mcp.json:/srv/mcp.json:ro` and set `MCP_CONFIG=/srv/mcp.json`.
 
@@ -45,14 +45,14 @@ The server is a single-replica Deployment with a PersistentVolumeClaim for `DATA
 
 ## Backups and upgrades
 
-- Everything durable is in `DATA_DIR/outpost.db` (plus per-person `/workspace` volumes if you use computers). Back up with `sqlite3 outpost.db ".backup '/backups/outpost-$(date +%F).db'"`. It is safe while running.
+- Everything durable is in `DATA_DIR/opa.db` (plus per-person `/workspace` volumes if you use computers). Back up with `sqlite3 opa.db ".backup '/backups/opa-$(date +%F).db'"`. It is safe while running.
 - Upgrades: `git pull && docker compose build && docker compose up -d`. Runs that were in flight are re-queued on startup; approvals waiting for people keep waiting.
 
 ## Operating it
 
 - `GET /health` for uptime checks.
 - Logs go to stdout. Failed runs are also in each person's feed.
-- To see who uses it: `sqlite3 outpost.db "select email, created_at from users"`.
+- To see who uses it: `sqlite3 opa.db "select email, created_at from users"`.
 
 ## Checklist
 

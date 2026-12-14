@@ -1,6 +1,6 @@
 # 1. Quickstart
 
-Goal: Outpost running on your laptop, the app talking to it, and a task delegated end to end. About 15 minutes.
+Goal: Open Proactive Agent running on your laptop, the app talking to it, and a task delegated end to end. About 15 minutes.
 
 ## What you're running
 
@@ -8,7 +8,7 @@ Goal: Outpost running on your laptop, the app talking to it, and a task delegate
 |---|---|---|
 | **Server** (`server/`) | Your machine now; a VM or container later | Signs people in, runs each person's agent, schedules routines, sends push, manages cloud computers |
 | **App** (`app/`) | iPhone, Android, browser | Feed, chat, approvals, the computer view. Holds only a session token |
-| **Inference** | Your AI gateway / model server | The model. Outpost calls it; it never calls Outpost |
+| **Inference** | Your AI gateway / model server | The model. Open Proactive Agent calls it; it never calls Open Proactive Agent |
 | **Cloud computer** (optional) | Docker on the server's host | One sandbox per person: shell, files, headless browser |
 | **MCP servers** (optional) | Anywhere the server can reach | Your org's systems: Slack, Drive, Canvas, Jira… |
 
@@ -37,13 +37,13 @@ npm run dev
 You should see:
 
 ```
-Outpost "My Org Agents" listening on :8787
+Open Proactive Agent "My Org Agents" listening on :8787
   inference   openai · qwen3:14b · http://localhost:11434/v1
   sign-in     dev
   ...
 ```
 
-Check `http://localhost:8787/.well-known/outpost.json`: that's what the app reads when it connects.
+Check `http://localhost:8787/.well-known/open-proactive-agent.json`: that's what the app reads when it connects.
 
 ## 4. Open the app
 

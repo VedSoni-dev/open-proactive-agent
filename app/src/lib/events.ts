@@ -1,4 +1,4 @@
-import type { ServerEvent } from '@outpost/protocol';
+import type { ServerEvent } from '@open-proactive-agent/protocol';
 import { fetch as streamingFetch } from 'expo/fetch';
 import { useEffect, useRef } from 'react';
 import { AppState } from 'react-native';

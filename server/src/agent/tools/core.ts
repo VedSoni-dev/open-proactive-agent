@@ -4,7 +4,7 @@ import { addFeed, addMemory, createRoutine, searchMemories } from '../../db.ts';
 import { publish } from '../../events.ts';
 import { notifyUser } from '../../push.ts';
 import { scheduleRoutine, validateSchedule } from '../../routines.ts';
-import type { FeedKind } from '@outpost/protocol';
+import type { FeedKind } from '@open-proactive-agent/protocol';
 import { str, type Tool } from './types.ts';
 
 export const remember: Tool = {
@@ -116,7 +116,7 @@ export const webFetch: Tool = {
   async run(args, ctx) {
     const url = assertPublicUrl(str(args.url, 'url'));
     ctx.activity(`Reading ${url.host}${url.pathname}`);
-    const res = await fetch(url, { signal: AbortSignal.any([AbortSignal.timeout(30_000), ...(ctx.signal ? [ctx.signal] : [])]), headers: { 'user-agent': 'OutpostAgent/0.1' } });
+    const res = await fetch(url, { signal: AbortSignal.any([AbortSignal.timeout(30_000), ...(ctx.signal ? [ctx.signal] : [])]), headers: { 'user-agent': 'OpenProactiveAgent/0.1' } });
     const type = res.headers.get('content-type') ?? '';
     const body = await res.text();
     const text = type.includes('html') ? htmlToText(body) : body;

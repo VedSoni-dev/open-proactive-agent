@@ -1,6 +1,6 @@
 # 2. Connect your inference
 
-Outpost never runs the model itself. It calls your endpoint with the conversation and the tool definitions, and the model answers with text or tool calls. Two wire formats cover almost everything:
+Open Proactive Agent never runs the model itself. It calls your endpoint with the conversation and the tool definitions, and the model answers with text or tool calls. Two wire formats cover almost everything:
 
 | `INFERENCE_PROVIDER` | Speaks | Use for |
 |---|---|---|
@@ -25,10 +25,10 @@ Test your pick with the quickstart task. If the model writes tool calls as plain
 ```bash
 INFERENCE_PROVIDER=openai
 INFERENCE_BASE_URL=https://ai-gateway.example.edu/v1
-INFERENCE_API_KEY=<service key for Outpost>
+INFERENCE_API_KEY=<service key for Open Proactive Agent>
 INFERENCE_MODEL=<a model id from the gateway's /v1/models>
 ```
-Ask your gateway team for a **service key** for Outpost rather than using someone's personal key, so usage, quotas and logs are attributable. If the gateway wants extra headers (department codes, cost centers), use `INFERENCE_EXTRA_HEADERS='{"X-Cost-Center":"1234"}'`.
+Ask your gateway team for a **service key** for Open Proactive Agent rather than using someone's personal key, so usage, quotas and logs are attributable. If the gateway wants extra headers (department codes, cost centers), use `INFERENCE_EXTRA_HEADERS='{"X-Cost-Center":"1234"}'`.
 
 **vLLM on your own GPUs**
 ```bash
@@ -46,7 +46,7 @@ INFERENCE_API_KEY=<key>          # sent as both Authorization: Bearer and api-ke
 INFERENCE_MODEL=<deployment name>
 ```
 
-**LiteLLM** in front of several providers: point Outpost at LiteLLM's `/v1`, and do routing, budgets, fallbacks and logging there. This is a good pattern for orgs: LiteLLM is the policy layer, Outpost is the agent.
+**LiteLLM** in front of several providers: point Open Proactive Agent at LiteLLM's `/v1`, and do routing, budgets, fallbacks and logging there. This is a good pattern for orgs: LiteLLM is the policy layer, Open Proactive Agent is the agent.
 
 **Anthropic** (or a Messages-compatible gateway)
 ```bash
@@ -68,7 +68,7 @@ Everything the agent reads (web pages, files, tool results, the person's message
 
 - [ ] The server's startup line shows your endpoint and model
 - [ ] The quickstart task completes, including the tool calls
-- [ ] You have a service key for Outpost (not a personal one)
+- [ ] You have a service key for Open Proactive Agent (not a personal one)
 - [ ] Your data classification allows this endpoint for the data people will use
 
 Next: [sign-in](03-auth.md).

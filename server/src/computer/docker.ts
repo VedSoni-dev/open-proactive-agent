@@ -4,7 +4,7 @@
  *
  * Security notes (read docs/06-cloud-computer.md):
  * - The server talks to Docker through the `docker` CLI, so it needs access to the Docker socket.
- *   Access to the socket is root on the host: run the server on a host dedicated to Outpost.
+ *   Access to the socket is root on the host: run the server on a host dedicated to Open Proactive Agent.
  * - Set COMPUTER_RUNTIME=runsc (gVisor) for a stronger sandbox, and COMPUTER_NETWORK to a network
  *   with egress rules if the agent should only reach certain sites.
  * - Commands are passed to `docker exec` as an argument array; nothing goes through a host shell.
@@ -14,7 +14,7 @@ import { posix } from 'node:path';
 import { config } from '../config.ts';
 import { addComputerLog } from '../db.ts';
 import { publish } from '../events.ts';
-import type { ComputerFile, ComputerStatus } from '@outpost/protocol';
+import type { ComputerFile, ComputerStatus } from '@open-proactive-agent/protocol';
 
 const WORKSPACE = '/workspace';
 const lastSeen = new Map<string, number>();
@@ -37,7 +37,7 @@ function docker(args: string[], opts: { timeoutSec?: number; input?: string } = 
 }
 
 /** User ids are UUIDs; keep container names predictable and safe. */
-const containerName = (userId: string) => `outpost-computer-${userId.replace(/[^a-zA-Z0-9-]/g, '')}`;
+const containerName = (userId: string) => `opa-computer-${userId.replace(/[^a-zA-Z0-9-]/g, '')}`;
 
 export const computerEnabled = () => config.computer.driver === 'docker';
 
@@ -62,7 +62,7 @@ export async function ensureComputer(userId: string): Promise<void> {
   if (start.code === 0) return;
   const args = [
     'run', '-d', '--name', name,
-    '--label', 'outpost=computer',
+    '--label', 'opa=computer',
     '--hostname', 'computer',
     '--memory', config.computer.memory, '--cpus', config.computer.cpus,
     '--pids-limit', '512',
@@ -112,7 +112,7 @@ export async function writeFile(userId: string, path: string, content: string): 
 
 export async function listFiles(userId: string, path: string): Promise<ComputerFile[]> {
   await ensureComputer(userId);
-  const r = await docker(['exec', containerName(userId), 'python3', '/opt/outpost/ls.py', resolveWorkspacePath(path)]);
+  const r = await docker(['exec', containerName(userId), 'python3', '/opt/opa/ls.py', resolveWorkspacePath(path)]);
   if (r.code !== 0) throw new Error(r.stderr.trim() || `Could not list ${path}`);
   return JSON.parse(r.stdout.toString('utf8')) as ComputerFile[];
 }
@@ -122,7 +122,7 @@ export interface BrowseResult { url: string; title: string; text: string; screen
 /** Opens a URL in the computer's headless Chromium, returns the page text and saves a screenshot. */
 export async function browse(userId: string, url: string): Promise<BrowseResult> {
   await ensureComputer(userId);
-  const r = await docker(['exec', '-w', WORKSPACE, containerName(userId), 'python3', '/opt/outpost/browse.py', url], { timeoutSec: 90 });
+  const r = await docker(['exec', '-w', WORKSPACE, containerName(userId), 'python3', '/opt/opa/browse.py', url], { timeoutSec: 90 });
   if (r.code !== 0) throw new Error(r.stderr.trim().slice(-500) || `Browser failed on ${url}`);
   const res = JSON.parse(r.stdout.toString('utf8')) as BrowseResult;
   lastBrowse.set(userId, { url: res.url, screenshot: res.screenshot });

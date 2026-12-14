@@ -1,4 +1,4 @@
-import type { RunStatus } from '@outpost/protocol';
+import type { RunStatus } from '@open-proactive-agent/protocol';
 import { Chip } from './ui';
 
 const labels: Record<RunStatus | 'idle', string> = {

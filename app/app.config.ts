@@ -4,28 +4,28 @@
  * Every value can come from an environment variable, so CI (or `eas build`) can produce
  * a branded build without editing code:
  *
- *   OUTPOST_APP_NAME     Name under the icon, e.g. "Aggie Agent"           (default "Outpost")
- *   OUTPOST_BUNDLE_ID    iOS bundle id + Android package, e.g. edu.tamu.agent (default "org.example.outpost")
- *   OUTPOST_SCHEME       Deep-link scheme used for sign-in redirects        (default "outpost")
- *   OUTPOST_DEFAULT_URL  Deployment URL pre-filled on the Connect screen    (default empty)
- *   OUTPOST_LOCK_TO_URL  "1" to lock the app to OUTPOST_DEFAULT_URL, or a URL to lock to.
+ *   OPA_APP_NAME     Name under the icon, e.g. "Aggie Agent"           (default "Open Proactive Agent")
+ *   OPA_BUNDLE_ID    iOS bundle id + Android package, e.g. edu.tamu.agent (default "org.example.openproactiveagent")
+ *   OPA_SCHEME       Deep-link scheme used for sign-in redirects        (default "openproactiveagent")
+ *   OPA_DEFAULT_URL  Deployment URL pre-filled on the Connect screen    (default empty)
+ *   OPA_LOCK_TO_URL  "1" to lock the app to OPA_DEFAULT_URL, or a URL to lock to.
  *                        A locked app skips the Connect screen and can't be pointed elsewhere.
  *   EAS_PROJECT_ID       Your EAS project id; needed for push notifications through Expo.
  *
- * If you change OUTPOST_SCHEME, also register `<scheme>://auth` as a redirect URI in your IdP.
+ * If you change OPA_SCHEME, also register `<scheme>://auth` as a redirect URI in your IdP.
  */
 import type { ExpoConfig } from 'expo/config';
 
-const name = process.env.OUTPOST_APP_NAME || 'Outpost';
-const bundleId = process.env.OUTPOST_BUNDLE_ID || 'org.example.outpost';
-const scheme = process.env.OUTPOST_SCHEME || 'outpost';
-const defaultUrl = process.env.OUTPOST_DEFAULT_URL || '';
-const lock = process.env.OUTPOST_LOCK_TO_URL || '';
+const name = process.env.OPA_APP_NAME || 'Open Proactive Agent';
+const bundleId = process.env.OPA_BUNDLE_ID || 'org.example.openproactiveagent';
+const scheme = process.env.OPA_SCHEME || 'openproactiveagent';
+const defaultUrl = process.env.OPA_DEFAULT_URL || '';
+const lock = process.env.OPA_LOCK_TO_URL || '';
 const lockToUrl = lock === '1' || lock === 'true' ? defaultUrl : lock;
 
 const config: ExpoConfig = {
   name,
-  slug: 'outpost',
+  slug: 'open-proactive-agent',
   version: '0.1.0',
   orientation: 'portrait',
   icon: './assets/icon.png',

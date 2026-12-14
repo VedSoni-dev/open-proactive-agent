@@ -1,7 +1,7 @@
 import { createHash, randomBytes } from 'node:crypto';
 import { config } from '../config.ts';
 import { deleteSession, insertSession, sessionUser, upsertUser } from '../db.ts';
-import type { Session, User } from '@outpost/protocol';
+import type { Session, User } from '@open-proactive-agent/protocol';
 
 export const hashToken = (t: string) => createHash('sha256').update(t).digest('hex');
 

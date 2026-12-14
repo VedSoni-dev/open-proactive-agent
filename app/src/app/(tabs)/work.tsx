@@ -1,4 +1,4 @@
-import type { Approval, Routine, Run } from '@outpost/protocol';
+import type { Approval, Routine, Run } from '@open-proactive-agent/protocol';
 import { router, useFocusEffect } from 'expo-router';
 import { useCallback, useState } from 'react';
 import { Alert, Pressable, RefreshControl, ScrollView, Switch, View } from 'react-native';

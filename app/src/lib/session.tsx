@@ -1,4 +1,4 @@
-import type { Discovery, Session } from '@outpost/protocol';
+import type { Discovery, Session } from '@open-proactive-agent/protocol';
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { Api } from './api';
 import { getItem, keys, removeItem, setItem } from './storage';

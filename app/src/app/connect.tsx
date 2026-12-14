@@ -1,4 +1,4 @@
-import type { AuthMethod, Discovery } from '@outpost/protocol';
+import type { AuthMethod, Discovery } from '@open-proactive-agent/protocol';
 import * as AuthSession from 'expo-auth-session';
 import { CameraView, useCameraPermissions } from 'expo-camera';
 import { Image } from 'expo-image';

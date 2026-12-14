@@ -1,7 +1,7 @@
 /**
  * OpenID Connect. The app runs the login (Authorization Code + PKCE) directly against your IdP,
  * then sends the ID token here. We verify its signature, issuer, audience and expiry against the
- * IdP's published keys, and exchange it for an Outpost session.
+ * IdP's published keys, and exchange it for an Open Proactive Agent session.
  *
  * Works with Microsoft Entra ID, Okta, Google Workspace, Auth0, Keycloak, Ping, OneLogin, JumpCloud,
  * and SAML/Shibboleth IdPs fronted by an OIDC bridge (Keycloak, SATOSA, Entra federation). See docs/03-auth.md.

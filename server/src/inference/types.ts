@@ -1,5 +1,5 @@
 /** Provider-neutral chat types. Adapters translate these to each API's wire format. */
-import type { ToolCall } from '@outpost/protocol';
+import type { ToolCall } from '@open-proactive-agent/protocol';
 
 export interface ChatMessage {
   role: 'user' | 'assistant' | 'tool';

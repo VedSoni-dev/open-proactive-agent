@@ -11,7 +11,7 @@ This is the centerpiece. Open the app in the morning and the feed says:
 
 A **routine** is an instruction plus a cron schedule in the person's timezone (`server/src/routines.ts`). When it fires:
 
-1. Outpost creates a thread (`<routine name> · Dec 14`) with the instruction, framed as *"the user is not watching"*.
+1. Open Proactive Agent creates a thread (`<routine name> · Dec 14`) with the instruction, framed as *"the user is not watching"*.
 2. A run starts like any other, with all the same tools and approval rules.
 3. The agent calls `notify` for anything worth attention. **If there's nothing new, it finishes quietly**: no feed item, no buzz. A good routine is mostly silent.
 

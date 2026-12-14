@@ -1,4 +1,4 @@
-import type { Routine } from '@outpost/protocol';
+import type { Routine } from '@open-proactive-agent/protocol';
 import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { Alert, ScrollView, View } from 'react-native';

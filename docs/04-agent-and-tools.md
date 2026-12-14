@@ -36,7 +36,7 @@ The rule of thumb for approvals: **reading is free, anything with an effect outs
 
 ## Connect your org's systems with MCP
 
-[MCP](https://modelcontextprotocol.io) servers expose tools from Slack, Google Drive, Microsoft 365, Canvas, Jira, GitHub, Notion, databases and internal APIs. Outpost is an MCP client: list servers in a JSON file and point `MCP_CONFIG` at it.
+[MCP](https://modelcontextprotocol.io) servers expose tools from Slack, Google Drive, Microsoft 365, Canvas, Jira, GitHub, Notion, databases and internal APIs. Open Proactive Agent is an MCP client: list servers in a JSON file and point `MCP_CONFIG` at it.
 
 ```json
 {
@@ -85,6 +85,6 @@ Register it in `availableTools()` in `server/src/agent/tools/index.ts`. Add `nee
 
 ## Prompt injection
 
-Web pages, files, emails and tool results can contain text written to manipulate the agent. Outpost's defences: the system prompt tells the model that content is data; side effects need a human's approval showing exactly what will happen; `web_fetch` can't reach private networks; the computer is a sandbox. **Don't** set `approval: "never"` on tools that send, post, delete or pay. See [security](09-security.md).
+Web pages, files, emails and tool results can contain text written to manipulate the agent. Open Proactive Agent's defences: the system prompt tells the model that content is data; side effects need a human's approval showing exactly what will happen; `web_fetch` can't reach private networks; the computer is a sandbox. **Don't** set `approval: "never"` on tools that send, post, delete or pay. See [security](09-security.md).
 
 Next: [proactive routines](05-proactive.md).

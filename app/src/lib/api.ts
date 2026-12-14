@@ -17,8 +17,8 @@ import type {
   Thread,
   UpdateRoutineRequest,
   User,
-} from '@outpost/protocol';
-import { PROTOCOL_VERSION } from '@outpost/protocol';
+} from '@open-proactive-agent/protocol';
+import { PROTOCOL_VERSION } from '@open-proactive-agent/protocol';
 
 export class HttpError extends Error {
   constructor(public status: number, message: string) {
@@ -57,10 +57,10 @@ async function readJson<T>(res: Response): Promise<T> {
 }
 
 export async function fetchDiscovery(url: string): Promise<Discovery> {
-  const res = await fetch(`${url}/.well-known/outpost.json`, { headers: { Accept: 'application/json' } });
+  const res = await fetch(`${url}/.well-known/open-proactive-agent.json`, { headers: { Accept: 'application/json' } });
   const d = await readJson<Discovery>(res);
   if (!d || typeof d.apiBase !== 'string' || !Array.isArray(d.auth)) {
-    throw new Error("That address answered, but it isn't an Outpost deployment.");
+    throw new Error("That address answered, but it isn't an Open Proactive Agent deployment.");
   }
   if (d.protocol > PROTOCOL_VERSION) {
     throw new Error('This deployment needs a newer version of the app. Please update.');

@@ -4,7 +4,7 @@
 
 | Data | Stored | Sent to |
 |---|---|---|
-| Messages, threads, feed, memories, routines | `outpost.db` on your server | Your inference endpoint (as context) |
+| Messages, threads, feed, memories, routines | `opa.db` on your server | Your inference endpoint (as context) |
 | Files the agent creates | The person's `/workspace` volume | Inference, when the agent reads them |
 | Web pages fetched | Not stored, except in the thread | Inference |
 | MCP tool arguments/results | In the thread | The MCP server; inference |
@@ -37,9 +37,9 @@ There is no telemetry, no analytics and no call to any service you didn't config
 - [ ] `COMPUTER_RUNTIME=runsc` and an egress-restricted `COMPUTER_NETWORK`, or the computer off
 - [ ] MCP: least-privilege service credentials; side-effect tools not set to `approval: "never"`
 - [ ] `SESSION_DAYS` matches your offboarding policy
-- [ ] Encrypted backups of `outpost.db`
+- [ ] Encrypted backups of `opa.db`
 - [ ] `ORG_INSTRUCTIONS` states your data-handling rules
 
 ## Regulated data
 
-Outpost is infrastructure, not a compliance certification. Whether you can use it for health records (HIPAA), student records (FERPA) or other regulated data depends on where you host it, which inference endpoint you use and its agreements, who can access the server, and your org's policies. Talk to your security and compliance office before putting regulated data in.
+Open Proactive Agent is infrastructure, not a compliance certification. Whether you can use it for health records (HIPAA), student records (FERPA) or other regulated data depends on where you host it, which inference endpoint you use and its agreements, who can access the server, and your org's policies. Talk to your security and compliance office before putting regulated data in.

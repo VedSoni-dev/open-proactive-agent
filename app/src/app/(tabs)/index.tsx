@@ -1,4 +1,4 @@
-import type { Approval, FeedItem, FeedKind } from '@outpost/protocol';
+import type { Approval, FeedItem, FeedKind } from '@open-proactive-agent/protocol';
 import { router, useFocusEffect } from 'expo-router';
 import { useCallback, useState } from 'react';
 import { FlatList, Pressable, RefreshControl, View } from 'react-native';

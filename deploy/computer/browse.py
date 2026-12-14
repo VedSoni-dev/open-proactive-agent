@@ -6,7 +6,7 @@ from playwright.sync_api import sync_playwright
 url = sys.argv[1]
 if not url.startswith(("http://", "https://")):
     url = "https://" + url
-shot = f"/workspace/.outpost/screens/{int(time.time() * 1000)}.png"
+shot = f"/workspace/.opa/screens/{int(time.time() * 1000)}.png"
 
 with sync_playwright() as p:
     browser = p.chromium.launch(args=["--no-sandbox", "--disable-dev-shm-usage"])

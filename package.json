@@ -1,5 +1,5 @@
 {
-  "name": "outpost",
+  "name": "open-proactive-agent",
   "private": true,
   "description": "Open-source, self-hosted proactive AI agent for your organization, with an iOS/Android/web app.",
   "license": "Apache-2.0",

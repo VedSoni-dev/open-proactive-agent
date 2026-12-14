@@ -10,10 +10,10 @@ import { randomUUID } from 'node:crypto';
 import { config } from './config.ts';
 import type {
   Approval, ComputerLogEntry, FeedItem, FeedKind, MemoryItem, Message, Routine, Run, RunStatus, Thread, ToolCall, User,
-} from '@outpost/protocol';
+} from '@open-proactive-agent/protocol';
 
 mkdirSync(config.dataDir, { recursive: true });
-export const db = new DatabaseSync(process.env.DB_PATH ?? join(config.dataDir, 'outpost.db'));
+export const db = new DatabaseSync(process.env.DB_PATH ?? join(config.dataDir, 'opa.db'));
 db.exec('PRAGMA journal_mode = WAL; PRAGMA foreign_keys = ON; PRAGMA busy_timeout = 5000;');
 
 db.exec(`

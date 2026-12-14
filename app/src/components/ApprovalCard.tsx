@@ -1,4 +1,4 @@
-import type { Approval } from '@outpost/protocol';
+import type { Approval } from '@open-proactive-agent/protocol';
 import { useState } from 'react';
 import { Alert, View } from 'react-native';
 import { useApi } from '../lib/session';

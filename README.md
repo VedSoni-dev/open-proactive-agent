@@ -1,8 +1,8 @@
-# Outpost
+# Open Proactive Agent
 
 **Your organization's own AI agent. One open-source platform, many private deployments, one app.**
 
-Outpost is a proactive AI agent you run on your own infrastructure: a university, a hospital, a company, a lab, or just you.
+Open Proactive Agent is an AI agent you run on your own infrastructure: a university, a hospital, a company, a lab, or just you.
 People talk to it from an iPhone, Android or web app. It works in the background on its own cloud computer, posts what it finds to a feed, and asks before it does anything that matters.
 
 - **Delegate.** "Read these 4 papers and give me a comparison table." It works on the server, not your phone.
@@ -12,17 +12,18 @@ People talk to it from an iPhone, Android or web app. It works in the background
 - **Your inference.** Any OpenAI-compatible endpoint (vLLM, Ollama, LiteLLM, Azure OpenAI, a campus AI gateway) or the Anthropic Messages API.
 - **Your login.** OpenID Connect SSO (Entra ID, Okta, Google Workspace, Keycloak, Shibboleth through a bridge), Cloudflare Access / WARP, or any identity-aware proxy.
 - **Your tools.** Plug in Slack, Drive, Canvas, Jira, GitHub, databases... through MCP servers.
-- **One app for everyone.** People scan a QR code or type their org's URL. The same app connects to any Outpost deployment. Or brand your own build and lock it to your org.
+- **One app for everyone.** People scan a QR code or type their org's URL. The same app connects to any Open Proactive Agent deployment. Or brand your own build and lock it to your org.
 
 ```
- ┌──────────── phone / browser ────────────┐        ┌──────────── your infrastructure ────────────────────────┐
- │  Outpost app (iOS · Android · PWA)       │ HTTPS  │  Outpost server                                          │
- │  feed · chat · approvals · computer      │◄──────►│   auth (OIDC / proxy) · agent loop · routines · push     │
- │  no inference, no secrets beyond a token │  SSE   │        │                 │                 │              │
- └──────────────────────────────────────────┘        │        ▼                 ▼                 ▼              │
-            ▲                                         │  your AI gateway    MCP servers     per-user container   │
-            └──── push (APNs / FCM) ◄────────────────│  (vLLM, Azure…)     (Slack, Drive…)  (shell, browser)    │
-                                                      └──────────────────────────────────────────────────────────┘
+ ┌──────── phone / browser ─────────┐          ┌────────────── your infrastructure ──────────────┐
+ │ the app (iOS · Android · PWA)    │  HTTPS   │ the agent server                                │
+ │ feed · chat · approvals          │◄────────►│ sign-in · agent loop · routines · push          │
+ │ no model, only a session token   │   SSE    │     │              │               │            │
+ └──────────────────────────────────┘          │     ▼              ▼               ▼            │
+                ▲                              │ your AI       MCP servers     per-person        │
+                │                              │ gateway       (Slack, Drive)  sandbox           │
+                └──── push (APNs / FCM) ◄──────│                                                 │
+                                               └─────────────────────────────────────────────────┘
 ```
 
 The phone never runs the model and never holds org credentials. The agent runs server-side, so it keeps working when the app is closed (a PWA can't do background work on iOS, so this is the only design that works).
@@ -32,7 +33,7 @@ The phone never runs the model and never holds org credentials. The agent runs s
 Requires Node 22.18+ (Node 24 recommended). No build step: the server runs TypeScript directly.
 
 ```bash
-git clone https://github.com/VedSoni-dev/open-proactive-agent.git outpost && cd outpost
+git clone https://github.com/VedSoni-dev/open-proactive-agent.git && cd open-proactive-agent
 npm install
 cp .env.example .env          # defaults: dev sign-in, Ollama on localhost
 ```

@@ -64,7 +64,7 @@ export const config = {
   production: env('NODE_ENV') === 'production',
 
   org: {
-    name: env('ORG_NAME', 'Outpost') as string,
+    name: env('ORG_NAME', 'Open Proactive Agent') as string,
     logoUrl: env('ORG_LOGO_URL'),
     accentColor: env('ORG_ACCENT_COLOR'),
     /** Extra instructions appended to the agent's system prompt (policies, tone, what the org cares about). */
@@ -122,7 +122,7 @@ export const config = {
     dev: bool('DEV_AUTH'),
     /** Where the proxy login may send the token back to. The app scheme is always allowed. */
     redirectAllowlist: [
-      `${env('APP_SCHEME', 'outpost')}://`,
+      `${env('APP_SCHEME', 'openproactiveagent')}://`,
       `${publicUrl}/`,
       // Expo Go during development only.
       ...(env('NODE_ENV') === 'production' ? [] : ['exp://']),
@@ -139,7 +139,7 @@ export const config = {
 
   computer: {
     driver: env('COMPUTER_DRIVER', 'none') as 'docker' | 'none',
-    image: env('COMPUTER_IMAGE', 'outpost-computer:latest') as string,
+    image: env('COMPUTER_IMAGE', 'opa-computer:latest') as string,
     /** Docker runtime, e.g. "runsc" for gVisor. Empty = Docker's default. */
     runtime: env('COMPUTER_RUNTIME'),
     network: env('COMPUTER_NETWORK', 'bridge') as string,

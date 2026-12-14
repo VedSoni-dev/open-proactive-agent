@@ -27,7 +27,7 @@ startIdleReaper();
 recoverRuns();
 
 const server = serve({ fetch: app.fetch, port: config.port }, () => {
-  console.log(`Outpost "${config.org.name}" listening on :${config.port}`);
+  console.log(`Open Proactive Agent "${config.org.name}" listening on :${config.port}`);
   console.log(`  public URL  ${config.publicUrl}`);
   console.log(`  inference   ${config.inference.provider} · ${config.inference.model} · ${config.inference.baseUrl}`);
   console.log(`  sign-in     ${discovery().auth.map((a) => a.type).join(', ')}`);

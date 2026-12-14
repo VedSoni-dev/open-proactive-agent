@@ -1,5 +1,5 @@
 /** In-process pub/sub for live updates (SSE). One server process; put Redis here if you run several. */
-import type { ServerEvent } from '@outpost/protocol';
+import type { ServerEvent } from '@open-proactive-agent/protocol';
 
 type Listener = (e: ServerEvent) => void;
 const listeners = new Map<string, Set<Listener>>();

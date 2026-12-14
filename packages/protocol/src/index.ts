@@ -1,5 +1,5 @@
 /**
- * The Outpost wire protocol: everything the mobile/web app and the server say to each other.
+ * The Open Proactive Agent wire protocol: everything the mobile/web app and the server say to each other.
  * Types only, no runtime code, so both sides can import it without pulling in dependencies.
  *
  * Bump PROTOCOL_VERSION when a change would break an older app talking to a newer server.
@@ -7,13 +7,13 @@
 export const PROTOCOL_VERSION = 1;
 
 // ---------------------------------------------------------------------------
-// Discovery: GET /.well-known/outpost.json  (no auth)
+// Discovery: GET /.well-known/open-proactive-agent.json  (no auth)
 // The app fetches this after the user scans a QR code or types a deployment URL.
 // ---------------------------------------------------------------------------
 
 export interface Discovery {
   protocol: number;
-  /** Display name of the deployment, e.g. "Texas A&M Agents" or "Ved's Outpost". */
+  /** Display name of the deployment, e.g. "Texas A&M Agents" or "Ved's Open Proactive Agent". */
   name: string;
   /** Absolute URL of a square logo (PNG/SVG), optional. */
   logoUrl?: string;
@@ -42,7 +42,7 @@ export type AuthMethod =
       /**
        * The deployment sits behind an identity-aware proxy (Cloudflare Access, Tailscale, oauth2-proxy, Pomerium, Google IAP).
        * The app opens `startUrl` in a browser session; the proxy signs the user in, then the server
-       * redirects back to `outpost://auth?token=...` with an Outpost session token.
+       * redirects back to `openproactiveagent://auth?token=...` with an Open Proactive Agent session token.
        */
       type: 'proxy';
       label: string;

@@ -15,7 +15,7 @@ import {
 import { publish } from '../events.ts';
 import { getInference, type ChatMessage } from '../inference/index.ts';
 import { notifyUser } from '../push.ts';
-import type { Message, Run, ToolCall } from '@outpost/protocol';
+import type { Message, Run, ToolCall } from '@open-proactive-agent/protocol';
 import { availableTools, type Tool } from './tools/index.ts';
 
 const active = new Map<string, AbortController>();

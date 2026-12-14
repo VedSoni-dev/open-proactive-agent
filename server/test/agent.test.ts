@@ -9,7 +9,7 @@ import { mkdtempSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
-process.env.DATA_DIR = mkdtempSync(join(tmpdir(), 'outpost-test-'));
+process.env.DATA_DIR = mkdtempSync(join(tmpdir(), 'opa-test-'));
 process.env.DEV_AUTH = '1';
 process.env.PUSH_PROVIDER = 'none';
 process.env.COMPUTER_DRIVER = 'none';
@@ -47,7 +47,7 @@ const until = async (fn: () => Promise<boolean>) => {
 };
 
 test('discovery lists the dev sign-in', async () => {
-  const d = await (await app.request('/.well-known/outpost.json')).json();
+  const d = await (await app.request('/.well-known/open-proactive-agent.json')).json();
   assert.equal(d.protocol, 1);
   assert.deepEqual(d.auth.map((a: { type: string }) => a.type), ['dev']);
 });

@@ -4,17 +4,17 @@ The app (`app/`) is one Expo (React Native) codebase that builds for **iOS, Andr
 
 ## Two ways to ship it
 
-**A. One app, many organizations (the default).** People install Outpost and connect by scanning a QR code (`https://<server>/join`) or typing the deployment URL. The same build works for TAMU, a hospital and someone's home server. This is what the public open-source build is for.
+**A. One app, many organizations (the default).** People install Open Proactive Agent and connect by scanning a QR code (`https://<server>/join`) or typing the deployment URL. The same build works for TAMU, a hospital and someone's home server. This is what the public open-source build is for.
 
 **B. Your own branded app.** Your org publishes "Aggie Agent" under its developer account, locked to its deployment. People never see a Connect screen. Everything is set in `app/app.config.ts` via environment variables:
 
 | Variable | Example | Effect |
 |---|---|---|
-| `OUTPOST_APP_NAME` | `Aggie Agent` | Name under the icon |
-| `OUTPOST_BUNDLE_ID` | `edu.tamu.agent` | iOS bundle id and Android package |
-| `OUTPOST_SCHEME` | `aggieagent` | Deep-link scheme; register `aggieagent://auth` with your IdP |
-| `OUTPOST_DEFAULT_URL` | `https://agents.tamu.edu` | Pre-filled deployment |
-| `OUTPOST_LOCK_TO_URL` | `1` | Skip the Connect screen; can't be pointed elsewhere |
+| `OPA_APP_NAME` | `Aggie Agent` | Name under the icon |
+| `OPA_BUNDLE_ID` | `edu.tamu.agent` | iOS bundle id and Android package |
+| `OPA_SCHEME` | `aggieagent` | Deep-link scheme; register `aggieagent://auth` with your IdP |
+| `OPA_DEFAULT_URL` | `https://agents.tamu.edu` | Pre-filled deployment |
+| `OPA_LOCK_TO_URL` | `1` | Skip the Connect screen; can't be pointed elsewhere |
 | `EAS_PROJECT_ID` | (from `eas init`) | Needed for push through Expo |
 
 Replace the icons in `app/assets/`. If you change the scheme, set `APP_SCHEME` on the server too.
@@ -45,11 +45,11 @@ Put your branding in `eas.json` so builds are reproducible:
   "build": {
     "production": {
       "env": {
-        "OUTPOST_APP_NAME": "Aggie Agent",
-        "OUTPOST_BUNDLE_ID": "edu.tamu.agent",
-        "OUTPOST_SCHEME": "aggieagent",
-        "OUTPOST_DEFAULT_URL": "https://agents.tamu.edu",
-        "OUTPOST_LOCK_TO_URL": "1",
+        "OPA_APP_NAME": "Aggie Agent",
+        "OPA_BUNDLE_ID": "edu.tamu.agent",
+        "OPA_SCHEME": "aggieagent",
+        "OPA_DEFAULT_URL": "https://agents.tamu.edu",
+        "OPA_LOCK_TO_URL": "1",
         "EAS_PROJECT_ID": "<id>"
       }
     }

@@ -26,7 +26,7 @@ export async function removeItem(key: string): Promise<void> {
 }
 
 export const keys = {
-  deployment: 'outpost.deployment',
-  session: 'outpost.session',
-  biometric: 'outpost.biometricLock',
+  deployment: 'opa.deployment',
+  session: 'opa.session',
+  biometric: 'opa.biometricLock',
 };

@@ -5,7 +5,7 @@
 import { Cron } from 'croner';
 import { addMessage, allEnabledRoutines, createRun, createThread, now, updateRoutine } from './db.ts';
 import { enqueue } from './agent/runner.ts';
-import type { Routine } from '@outpost/protocol';
+import type { Routine } from '@open-proactive-agent/protocol';
 
 type Scheduled = Routine & { userId: string };
 const jobs = new Map<string, Cron>();

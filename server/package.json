@@ -4,13 +4,13 @@
   "private": true,
   "type": "module",
   "license": "Apache-2.0",
-  "description": "Outpost agent server: inference, tools, approvals, routines, cloud computer, auth.",
+  "description": "Open Proactive Agent agent server: inference, tools, approvals, routines, cloud computer, auth.",
   "scripts": {
     "dev": "node --env-file-if-exists=../.env --watch src/index.ts",
     "start": "node --env-file-if-exists=../.env src/index.ts",
     "typecheck": "tsc --noEmit",
     "test": "node --test test/*.test.ts",
-    "computer:build": "docker build -t outpost-computer:latest ../deploy/computer"
+    "computer:build": "docker build -t opa-computer:latest ../deploy/computer"
   },
   "engines": {
     "node": ">=22.18"

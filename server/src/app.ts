@@ -14,7 +14,7 @@ import { identityFromProxy, redirectAllowed } from './auth/proxy.ts';
 import { approvalDecided, cancelRun, enqueue, pauseRun, resumeRun } from './agent/runner.ts';
 import { fireRoutine, nextRunAt, scheduleRoutine, unscheduleRoutine, validateSchedule } from './routines.ts';
 import { computerEnabled, computerStatus, listFiles, readFile } from './computer/docker.ts';
-import type { AuthMethod, Discovery, Routine, StartRunResponse, User } from '@outpost/protocol';
+import type { AuthMethod, Discovery, Routine, StartRunResponse, User } from '@open-proactive-agent/protocol';
 
 const PROTOCOL = 1;
 /** TCP peer address from the Node adapter (not a header, so it can't be forged). */
@@ -48,20 +48,20 @@ export function discovery(): Discovery {
   };
 }
 
-app.get('/.well-known/outpost.json', (c) => {
+app.get('/.well-known/open-proactive-agent.json', (c) => {
   c.header('access-control-allow-origin', '*');
   return c.json(discovery());
 });
 app.get('/health', (c) => c.json({ ok: true }));
 
-/** A page admins can print or post: scan with the Outpost app to connect to this deployment. */
+/** A page admins can print or post: scan with the Open Proactive Agent app to connect to this deployment. */
 app.get('/join', async (c) => {
-  const link = `${process.env.APP_SCHEME ?? 'outpost'}://connect?url=${encodeURIComponent(config.publicUrl)}`;
+  const link = `${process.env.APP_SCHEME ?? 'openproactiveagent'}://connect?url=${encodeURIComponent(config.publicUrl)}`;
   const svg = await QRCode.toString(link, { type: 'svg', margin: 1, width: 280 });
   const name = config.org.name.replace(/[<>&"]/g, '');
   return c.html(`<!doctype html><meta name="viewport" content="width=device-width,initial-scale=1"><title>Connect to ${name}</title>
 <body style="font:16px system-ui;display:grid;place-items:center;min-height:90vh;text-align:center;color:#111">
-<div><h1 style="font-weight:600">${name}</h1><p>Open the Outpost app and scan this code,<br>or enter <b>${config.publicUrl}</b></p>${svg}</div></body>`);
+<div><h1 style="font-weight:600">${name}</h1><p>Scan this code with the Open Proactive Agent app,<br>or enter <b>${config.publicUrl}</b></p>${svg}</div></body>`);
 });
 
 // --------------------------------------------------------------------------- auth

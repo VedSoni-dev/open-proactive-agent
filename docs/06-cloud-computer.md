@@ -5,7 +5,7 @@ Each person's agent can have its own isolated Linux machine: a Docker container 
 ## Turn it on
 
 ```bash
-npm run computer:build -w server       # builds outpost-computer:latest from deploy/computer/Dockerfile
+npm run computer:build -w server       # builds opa-computer:latest from deploy/computer/Dockerfile
 ```
 
 ```bash
@@ -14,7 +14,7 @@ COMPUTER_MEMORY=2g
 COMPUTER_CPUS=1
 ```
 
-Restart the server. The computer tools appear for the agent; containers start on first use (`outpost-computer-<user id>`) and stop after `COMPUTER_IDLE_MINUTES` (default 30) idle. `/workspace` lives in a named volume per person and survives restarts.
+Restart the server. The computer tools appear for the agent; containers start on first use (`opa-computer-<user id>`) and stop after `COMPUTER_IDLE_MINUTES` (default 30) idle. `/workspace` lives in a named volume per person and survives restarts.
 
 ## Isolation
 
@@ -30,7 +30,7 @@ That's reasonable isolation for trusted colleagues. For anything stronger:
 
 The server starts containers through the Docker socket. **Access to the Docker socket is root on that host.** So:
 
-- Run Outpost on a host (or VM) dedicated to it.
+- Run Open Proactive Agent on a host (or VM) dedicated to it.
 - Don't expose the Docker API over TCP.
 - Prefer rootless Docker or Podman's Docker-compatible socket where you can.
 

@@ -1,4 +1,4 @@
-import type { ComputerFile, ComputerLogEntry, ComputerStatus } from '@outpost/protocol';
+import type { ComputerFile, ComputerLogEntry, ComputerStatus } from '@open-proactive-agent/protocol';
 import { Image } from 'expo-image';
 import { useFocusEffect } from 'expo-router';
 import { useCallback, useState } from 'react';

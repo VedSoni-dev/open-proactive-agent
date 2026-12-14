@@ -1,4 +1,4 @@
-import type { MemoryItem } from '@outpost/protocol';
+import type { MemoryItem } from '@open-proactive-agent/protocol';
 import * as LocalAuthentication from 'expo-local-authentication';
 import { useEffect, useState } from 'react';
 import { Alert, Platform, ScrollView, Switch, View } from 'react-native';

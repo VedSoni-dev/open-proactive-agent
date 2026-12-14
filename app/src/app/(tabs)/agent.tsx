@@ -1,4 +1,4 @@
-import type { Thread } from '@outpost/protocol';
+import type { Thread } from '@open-proactive-agent/protocol';
 import { router, useFocusEffect } from 'expo-router';
 import { useCallback, useState } from 'react';
 import { FlatList, KeyboardAvoidingView, Platform, Pressable, RefreshControl, View } from 'react-native';

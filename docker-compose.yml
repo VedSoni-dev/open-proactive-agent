@@ -1,19 +1,19 @@
-# Everything on one machine: Outpost, plus optional local inference and search.
+# Everything on one machine: Open Proactive Agent, plus optional local inference and search.
 #   cp .env.example .env   # then edit
-#   docker compose up -d                         # Outpost only (bring your own inference)
+#   docker compose up -d                         # Open Proactive Agent only (bring your own inference)
 #   docker compose --profile local-ai up -d      # + Ollama for fully on-prem inference
 #   docker compose --profile search up -d        # + SearXNG for private web search
 services:
-  outpost:
+  agent:
     build: { context: ., dockerfile: deploy/Dockerfile }
     env_file: .env
     environment:
       DATA_DIR: /data
     ports: ["8787:8787"]
     volumes:
-      - outpost-data:/data
+      - opa-data:/data
       # Only needed for COMPUTER_DRIVER=docker. Access to the Docker socket is root on this host:
-      # dedicate the host to Outpost. See docs/06-cloud-computer.md.
+      # dedicate the host to Open Proactive Agent. See docs/06-cloud-computer.md.
       - /var/run/docker.sock:/var/run/docker.sock
       # - ./mcp.json:/srv/mcp.json:ro
     restart: unless-stopped
@@ -32,5 +32,5 @@ services:
     restart: unless-stopped
 
 volumes:
-  outpost-data:
+  opa-data:
   ollama:
