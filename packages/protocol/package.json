@@ -1,0 +1,10 @@
+{
+  "name": "@outpost/protocol",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Types shared by the Outpost server and app. Types only, no runtime code.",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "license": "Apache-2.0",
+  "type": "module"
+}

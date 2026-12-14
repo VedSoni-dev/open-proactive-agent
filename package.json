@@ -1,0 +1,14 @@
+{
+  "name": "outpost",
+  "private": true,
+  "description": "Open-source, self-hosted proactive AI agent for your organization, with an iOS/Android/web app.",
+  "license": "Apache-2.0",
+  "workspaces": ["packages/*", "server", "app"],
+  "scripts": {
+    "dev": "npm run dev -w server",
+    "app": "npm run start -w app",
+    "typecheck": "npm run typecheck -w server && npm run typecheck -w app",
+    "test": "npm test -w server"
+  },
+  "engines": { "node": ">=22.13" }
+}
